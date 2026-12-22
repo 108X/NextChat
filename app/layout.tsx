@@ -11,6 +11,7 @@ import { getServerSideConfig } from "./config/server";
 export const metadata: Metadata = {
   title: "PrismKey Chat",
   description: "PrismKey 在线 AI 对话",
+  icons: { icon: "/prismkey-logo.png", apple: "/apple-touch-icon.png" },
   appleWebApp: {
     title: "PrismKey Chat",
     statusBarStyle: "default",

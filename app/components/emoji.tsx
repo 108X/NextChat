@@ -7,6 +7,7 @@ import EmojiPicker, {
 import { ModelType } from "../store";
 
 import BotIconDefault from "../icons/nextchat-bot.svg";
+import BotIconOpenAI from "../icons/llm-icons/openai.svg";
 import BotIconGemini from "../icons/llm-icons/gemini.svg";
 import BotIconGemma from "../icons/llm-icons/gemma.svg";
 import BotIconClaude from "../icons/llm-icons/claude.svg";
@@ -50,7 +51,9 @@ export function Avatar(props: { model?: ModelType; avatar?: string }) {
   if (props.model) {
     const modelName = props.model.toLowerCase();
 
-    if (modelName.startsWith("gemini")) {
+    if (modelName.startsWith("gpt-")) {
+      LlmIcon = BotIconOpenAI;
+    } else if (modelName.startsWith("gemini")) {
       LlmIcon = BotIconGemini;
     } else if (modelName.startsWith("gemma")) {
       LlmIcon = BotIconGemma;
@@ -65,7 +68,7 @@ export function Avatar(props: { model?: ModelType; avatar?: string }) {
       LlmIcon = BotIconMistral;
     } else if (modelName.includes("deepseek")) {
       LlmIcon = BotIconDeepseek;
-    } else if (modelName.startsWith("moonshot")) {
+    } else if (/^(kimi|moonshot)/.test(modelName)) {
       LlmIcon = BotIconMoonshot;
     } else if (modelName.startsWith("qwen")) {
       LlmIcon = BotIconQwen;
