@@ -9,10 +9,10 @@ import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 import { getServerSideConfig } from "./config/server";
 
 export const metadata: Metadata = {
-  title: "NextChat",
-  description: "Your personal AI assistant.",
+  title: "PrismKey Chat",
+  description: "PrismKey 在线 AI 对话",
   appleWebApp: {
-    title: "NextChat",
+    title: "PrismKey Chat",
     statusBarStyle: "default",
   },
 };
